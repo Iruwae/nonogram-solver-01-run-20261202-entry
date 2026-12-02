@@ -596,8 +596,8 @@ class Puzzle {
       argmax[i] = this.grid[i] !== -1 ? this.grid[i]! : this.bpBeliefs[i]! >= 0.5 ? 1 : 0;
     }
     const cells = this.w * this.h;
-    const maxSteps = Math.min(8000, 2000 + 1 * cells);
-    if (this.repair(argmax, maxSteps, 8)) return true;
+    const maxSteps = Math.min(5000, 1500 + 1 * cells);
+    if (this.repair(argmax, maxSteps, 6)) return true;
     // Stage 2: ruin & recreate — free the violated lines (and the
     // low-confidence cells) of the repair's best grid and let the
     // exact solver re-solve just that region, where propagation is
@@ -905,7 +905,7 @@ class Puzzle {
       } else {
         sinceBest++;
       }
-      if (sinceBest > 600) {
+      if (sinceBest > 500) {
         if (tryPairFlips()) {
           sinceBest = 0;
           continue;
